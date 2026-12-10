@@ -7,6 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "disable_ai": false,
+  "proxy": "",
+  "cli_default_open_behavior": "new_window",
   "preview_tabs": {
     "enabled": false
   },
@@ -15,6 +18,8 @@
     "metrics": false,
     "anthropic_retention": false
   },
+  "auto_update": false,
+  "title_bar": { "show_sign_in": false, "show_user_menu": false },
   "use_system_window_tabs": true,
   "icon_theme": {
     "mode": "dark",
@@ -44,7 +49,8 @@
     "dock": "left"
   },
   "collaboration_panel": {
-    "dock": "left"
+    "dock": "left",
+    "button": false,
   },
   "git_panel": {
     "dock": "left"
@@ -77,10 +83,6 @@
     "rubocop": {
       "initialization_options": {
         "safeAutocorrect": false
-      },
-      "binary": {
-        "path": "~/.rbenv/shims/bundle",
-        "arguments": ["exec", "rubocop", "--lsp"]
       }
     },
     "ruby-lsp": {
@@ -88,11 +90,12 @@
         "enabledFeatures": {
           "diagnostics": false
         }
-      },
-      "binary": {
-          "path": "~/.rbenv/shims/bundle",
-          "arguments": ["exec", "ruby-lsp"]
       }
-    }
-  }
+    },
+    "jdtls": {
+      "settings": {
+        "lsp_proxy_path": "/Users/duckth/Library/Application Support/Zed/extensions/work/java/bin/v6.8.27/java-lsp-proxy"
+      }
+    },
+  },
 }

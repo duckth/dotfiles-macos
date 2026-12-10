@@ -1,0 +1,32 @@
+// Global tasks configuration. See https://zed.dev/docs/tasks for documentation.
+[
+  {
+    "label": "lazygit",
+    "command": "lazygit",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    // Makes ~/.zshrc return early: Zed runs tasks in an interactive shell (`zsh -i -c`),
+    // and the full zshrc adds ~1s of startup. PATH still comes from Zed's cached project env.
+    "env": { "ZED_FAST_SHELL": "1" },
+    "reveal_target": "center",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  // {
+  //   // oil.nvim as a file browser; see ~/dotfiles-macos/zed-oil/init.lua. It reads the
+  //   // ZED_FILE/ZED_DIRNAME task variables from the environment, so the command doesn't
+  //   // reference them and the task also runs when no file is open.
+  //   "label": "oil",
+  //   "command": "nvim",
+  //   "cwd": "$ZED_WORKTREE_ROOT",
+  //   "env": { "ZED_FAST_SHELL": "1", "NVIM_APPNAME": "zed-oil" },
+  //   "reveal_target": "center",
+  //   "use_new_terminal": true,
+  //   "allow_concurrent_runs": true,
+  //   "hide": "always",
+  //   "show_summary": false,
+  //   "show_command": false
+  // }
+]

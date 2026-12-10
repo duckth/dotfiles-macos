@@ -11,21 +11,26 @@
     "bindings": {
       // "shift shift": "file_finder::Toggle",
       // "j": "menu::SelectNext"
-    },
+    }
   },
   {
     "context": "Editor && vim_mode == normal",
     "bindings": {
-      "tab": "tab_switcher::OpenInActivePane",
-      "space g g": "git::Branch",
-      "space space": "file_finder::Toggle"
-    },
+      "tab": "tab_finder::Toggle",
+      // "space g": "git::Branch",
+      "space space": "file_finder::Toggle",
+      "space s p": "projects::OpenRecent",
+      "space s s": "outline::Toggle",
+      "space s g": "text_finder::Toggle",
+      "space g g": ["task::Spawn", { "task_name": "lazygit" }],
+      // "space o": ["task::Spawn", { "task_name": "oil" }],
+    }
   },
   {
     "context": "Editor && vim_mode == insert",
     "bindings": {
       // "j k": "vim::NormalBefore"
-    },
+    }
   },
   {
     "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
@@ -38,7 +43,8 @@
       ]
     }
   },
-  { // enable subword movement
+  {
+    // enable subword movement
     "context": "VimControl && !menu",
     "bindings": {
       "w": "vim::NextSubwordStart",
@@ -46,5 +52,26 @@
       "e": "vim::NextSubwordEnd",
       "g e": "vim::PreviousSubwordEnd"
     }
-  }
+  },
+  {
+    "context": "Editor && vim_mode == normal && !FileBrowser",
+    "bindings": {
+      "space o": "file_browser::ToggleFloating",
+      "space e": "file_browser::Open"
+    }
+  },
+  {
+    "context": "Workspace", "bindings": {
+      "ctrl-b w": "session_switcher::Toggle",
+      "ctrl-b s": ["session_switcher::Toggle", { "sessions_only": true }],
+      "ctrl-b m": "session_switcher::ToggleLastSession",
+      "ctrl-b l": "session_switcher::ToggleLastView",
+      "ctrl-b n": "session_switcher::NextView",
+      "ctrl-b a": "session_switcher::JumpToNextAttention"
+    }
+  },
+  {
+    "context": "Terminal", "bindings": {
+      "ctrl-b ctrl-b": ["terminal::SendKeystroke", "ctrl-b"]
+    }}
 ]

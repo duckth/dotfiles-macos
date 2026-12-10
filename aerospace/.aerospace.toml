@@ -66,8 +66,8 @@ outer.bottom = 0
 # outer.top = [{ monitor.main = 40}, 40]
 outer.top = [
   { monitor."built-in" = 0 }, # Matches MacBook screen (with the notch)
-  { monitor."main" = 0 },     # Applies to whichever display is currently "main"
-  45,                         # Fallback default for all others
+  { monitor."main" = 0 }, # Applies to whichever display is currently "main"
+  45, # Fallback default for all others
 ]
 outer.right = 0
 outer.left = 0
@@ -138,6 +138,7 @@ alt-m = 'workspace M'
 alt-o = 'workspace O'
 alt-s = 'workspace S'
 alt-c = 'workspace C'
+alt-n = 'workspace N'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = 'move-node-to-workspace 1'
@@ -161,10 +162,7 @@ alt-shift-s = 'mode service'
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
 r = ['flatten-workspace-tree', 'mode main'] # reset layout
-f = [
-  'layout floating tiling',
-  'mode main',
-] # Toggle between floating and tiling layout
+f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
 backspace = ['close-all-windows-but-current', 'mode main']
 
 # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
@@ -185,7 +183,15 @@ if.app-id = 'com.mitchellh.ghostty'
 run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
+if.app-id = 'dev.zed.Zed-Dev'
+run = ['move-node-to-workspace 1']
+
+[[on-window-detected]]
 if.app-id = 'company.thebrowser.Browser'
+run = ['move-node-to-workspace 2']
+
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
 run = ['move-node-to-workspace 2']
 
 [[on-window-detected]]
@@ -212,10 +218,22 @@ run = ['move-node-to-workspace T']
 if.app-id = 'com.apple.iCal'
 run = ['move-node-to-workspace C']
 
+[[on-window-detected]]
+if.app-id = 'md.obsidian'
+run = ['move-node-to-workspace N']
+
+[[on-window-detected]]
+if.app-id = 'notion.id'
+run = ['move-node-to-workspace N']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = ['move-node-to-workspace N']
+
 # force certain workspaces to certain monitors
 [workspace-to-monitor-force-assignment]
-1 = 'main'      # Monitor sequence number from left to right. 1-based indexing
-2 = 'main'      # Main monitor
+1 = 'main' # Monitor sequence number from left to right. 1-based indexing
+2 = 'main' # Main monitor
 3 = 'secondary' # Non-main monitor in case when there are only two monitors
 4 = 'secondary' # Non-main monitor in case when there are only two monitors
 5 = 'secondary'
